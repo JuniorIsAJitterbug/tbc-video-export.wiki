@@ -65,15 +65,15 @@ As of January 14.01.2024 the tool is in a beta production state.
 
 Production focused version officially now a "tool" rather then a script.
 
-- Complete overhaul of code and --arugments
+- Complete overhaul of code and --arguments
 - High detail readout screen for processing tasks
 - No longer a single `.py` script now directly callable with just `tbc-video-export`.
 
 ---------
 
-- Fixed / Added Monocrome
-- 4fsc full-frame monocrome added via FFmpeg
-- Run ld tools from an linux appimage
+- Fixed / Added Monochrome
+- 4fsc full-frame monochrome added via FFmpeg
+- Run ld-tools from an Linux AppImage
 - Ability to run process-vbi, process-efm and export-metadata, also auto-embeds the metadata + subtitles
 - Can accept an ffmetadata file to embed now instead of just metadata keys
 - Audio tracks can now define rate/format/channels/layout
@@ -82,9 +82,8 @@ Production focused version officially now a "tool" rather then a script.
 - Force black level via FFmpeg colorlevels filter
 - Built in JSON config with ability to dump it and read from the local file (finally, a single .exe, no more json)
 - By default creates timestamped log files containing the output from all processes it runs
-- CVBS should have the correct chroma decoder for ntsc
-- Luma only working for merged tbcs
-- Automatic GPU acceleration via OpenCL/CUDA for FFmpeg encoding.
+- CVBS should have the correct chroma decoder for NTSC
+- Luma only working for merged TBCs
 - 2 Step Process for support edge case issues.
 - Icon Created by Harry Munday B/W & Festive Edition
 - Input / Output manually path definable
@@ -95,10 +94,10 @@ Production focused version officially now a "tool" rather then a script.
 
 Better deinterlacing, Improved automation for audio.
 
-- Automatic HiFi & Linear audio sync alinement for shared clock source duel ADC captures.
+- Automatic HiFi & Linear audio sync alignement for shared clock source duel ADC captures.
 - AV1 web profiles.
-- Potential Vapoursynth QTGMC integration.
-- Potential NEDDI integration.
+- Potential VapourSynth QTGMC integration.
+- Potential NNEDI integration.
 - Basic Pulldown de-interlacing integration.
 - SECAM / MESECAM colour decoding integration.
 
