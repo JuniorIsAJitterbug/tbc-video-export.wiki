@@ -10,6 +10,6 @@ Inside this wiki and its pages, you will find information such as:
 ## YouTube Video Example 
 
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank"> <img src="http://img.youtube.com/vi/Xb128g617sg/mqdefault.jpg" alt="Watch the video" width="" height="" border="10" /> </a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank"> <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="10" /> </a>
 
 [Direct Manual Link](https://www.youtube.com/watch?v=Xb128g617sg)
