@@ -3,7 +3,7 @@
 
 tbc-video-export is on version 2 of its codebase after a full-rewrite and move away from being just a script. 
 
-The original goal was to clone the `gen_chroma_vid.sh` a highly limited and clunky to edit export script for vhs-decodes S-Video duel TBC file output.
+The original goal was to clone the `gen_chroma_vid.sh` a highly limited and clunky to edit export script for vhs-decodes S-Video dual TBC file output.
 
 
 # Alpha
@@ -74,30 +74,31 @@ Production focused version officially now a "tool" rather then a script.
 - Fixed / Added Monochrome
 - 4fsc full-frame monochrome added via FFmpeg
 - Run ld-tools from an Linux AppImage
-- Ability to run process-vbi, process-efm and export-metadata, also auto-embeds the metadata + subtitles
-- Can accept an ffmetadata file to embed now instead of just metadata keys
+- Ability to run process-vbi, process-efm and export-metadata (auto-embeds the metadata + subtitles)
+- `ffmetadata` usage
 - Audio tracks can now define rate/format/channels/layout
-- Simple & Advanced audio mapping options
+- Simple and advanced audio mapping options
 - FFmpeg checksums of the outbound streams
-- Force black level via FFmpeg colorlevels filter
-- Built in JSON config with ability to dump it and read from the local file (finally, a single .exe, no more json)
-- By default creates timestamped log files containing the output from all processes it runs
-- CVBS should have the correct chroma decoder for NTSC
+- Force black level via FFmpeg `colorlevels` filter
+- Configuration/profiles now embedded with ability to read from external file
+- Additional logging features
+- Fixed CVBS chroma decoder for NTSC
 - Luma only working for merged TBCs
-- 2 Step Process for support edge case issues.
+- Two-step for support edge case issues where named pipes are not working
 - Icon Created by Harry Munday B/W & Festive Edition
-- Input / Output manually path definable
+- Output path is now changable
 
 
 ## Version v0.1.1 - In Planning
 
-
-Better deinterlacing, Improved automation for audio.
-
-- Automatic HiFi & Linear audio sync alignement for shared clock source duel ADC captures.
+- Automatic HiFi & Linear audio sync alignment for shared clock source duel ADC captures.
 - AV1 web profiles.
+- SECAM / MESECAM colour decoding integration.
+
+## Future ideas
+
+- Better deinterlacing, improved automation for audio.
 - Potential VapourSynth QTGMC integration.
 - Potential NNEDI integration.
 - Basic Pulldown de-interlacing integration.
-- SECAM / MESECAM colour decoding integration.
 
