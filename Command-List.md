@@ -1,10 +1,15 @@
 ## Help
 
+
 `-h`, `--help`  
 Show help message and exit
 
+`--list-profiles`  
+Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-video-export/wiki/FFmpeg-Profiles).
+
 
 ## General Use 
+
 
 `input_file`  
 Path to the TBC file.  
@@ -28,6 +33,7 @@ Run the ld tools suite from an AppImage file.
 
 
 ## Fallback & Manual Override
+
 
 `--two-step`  
 Enables two-step mode. (default: no)  
@@ -57,6 +63,7 @@ Dump the default configuration json to `tbc-video-export.json`.
 
 ## Verbosity
 
+
 `-q`, `--quiet`  
 Only show ERROR messages. (default: no)
 
@@ -79,6 +86,7 @@ This will log all tools processing output to separate files.
 
 
 ## Chroma Decoder:
+
 
 `-s int`, `--start int`  
 Specify the start frame number.  
@@ -165,6 +173,7 @@ Transform: Overlay the input and output Fast Fourier Transform's (Only Works for
 
 ### Chroma Decoder (NTSC)
 
+
 `--chroma-nr float`  
 Chroma noise reduction level in dB.
   
@@ -185,13 +194,16 @@ Transform: Use 1D UV filter.
 
 ## Dropout Correction:
 
+
 `--no-dropout-correct`  
 Disable dropout correction. (default: no)  
 This will run ld-chroma-decoder without dropout correction.
 
 
 ## Pre-procs
+
 ### Process VBI:
+
 
 `--process-vbi`  
 Run ld-process-vbi before export. (default: no)  
@@ -202,6 +214,7 @@ Keep going on error. (default: no)
 
 
 ### Process EFM
+
 **This is experimental and requires manual addition of the created audio track.**
 
 `--process-efm`  
@@ -216,6 +229,7 @@ Audio is DTS rather than PCM. (default: no)
 
 ### Export Metadata:
 
+
 `--export-metadata`  
 Run ld-export-metadata before export. (default: no)  
 **Note: The generated subtitles and ffmetadata will be used when encoding.**   
@@ -225,6 +239,7 @@ Keep going on error. (default: no)
 
 
 ## Luma:
+
 
 `--luma-only`  
 Only output a luma video. (default: no)
@@ -237,8 +252,9 @@ For Composite combined TBC filtering is applied to strip the colour carrier sign
 
 ## FFmpeg:
 
+
 `--list-profiles`  
-Show all available profiles.
+Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-video-export/wiki/FFmpeg-Profiles).
 
 `--profile profile_name`  
 Specify an FFmpeg profile to use. 
@@ -270,6 +286,7 @@ Examples:
 
 ## Metadata
 
+
 `--metadata key value`  
 Add metadata to output file, you can use this option multiple times.  
 Examples:
@@ -282,6 +299,7 @@ Files defined here are used before any generated metadata and take priority.
 
 
 ## Video Control
+
 
 `--field-order order`  
 
