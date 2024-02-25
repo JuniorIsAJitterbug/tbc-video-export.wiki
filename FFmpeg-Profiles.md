@@ -178,6 +178,14 @@ av1_lossless
   Audio Codec:  flac
   Audio Opts:   -compression_level 12
   Sub Profiles: av1_lossless, flac
+
+av1_lossless_8bit
+  Container:    mkv
+  Video Codec:  libaom-av1 (yuv422p)
+  Video Opts:   -crf 0 -cpu-used 6 -row-mt 1 -lag-in-frames 48 -b:v 0 -error-resilience 1 -aom-params lossless=1
+  Audio Codec:  flac
+  Audio Opts:   -compression_level 12
+  Sub Profiles: av1_lossless, flac
 ```
 
 ## Filters
