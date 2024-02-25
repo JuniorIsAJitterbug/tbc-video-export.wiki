@@ -1,4 +1,4 @@
-This is the TBC-Video-Export wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com).
+This is the TBC-Video-Export wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com) and [Jitterbug](https://github.com/JuniorIsAJitterbug).
 
 Inside this wiki and its pages, you will find information such as:
 
