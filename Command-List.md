@@ -13,7 +13,9 @@ Path to the TBC file.
 Path to export to. (default: input_file.X)  
 
 If no argument is provided the output file will be placed in the same directory as the input_file.  
-**Do not specify a file extension as this is set by the profile and will be ignored.**  
+
+> [!IMPORTANT]  
+>**Do not specify a file extension as this is set by the profile and will be ignored.**  
 
 `--version`  
 Show program's version number and exit  
@@ -279,9 +281,10 @@ Add metadata to output file from ffmetadata files. [FFmpeg Docs](https://ffmpeg.
 Files defined here are used before any generated metadata and take priority.
 
 
-### Video Control
+## Video Control
 
 `--field-order order`  
+
 Set a field order. (default: tff)  
 Available formats:
 - `auto` - Auto
@@ -289,20 +292,34 @@ Available formats:
 - `bff`  - Interlaced (Bottom Field First)
 - `prog` - Progressive
 
+------------
+
+
 `--force-anamorphic`  
-Force widescreen aspect ratio.
+
+Force widescreen 16:9 aspect ratio.
+
+------------
+
 
 `--force-black-level` `R[,G,B]`  
 Force black levels using the FFmpeg colorlevels filter.  
 Use a comma separated list of numbers to provide values for colorlevels.  
 If a single number is provided it is used for all 3 R/G/B values.  
+
 Example:  
 - `--force-black-level 30`
 - `--force-black-level 12,14,18`  
 
+------------
+
 `--thread-queue-size int`  
 Sets the thread queue size for FFmpeg. (default: 1024)  
-**Reduce this if you are having OOM issues as a higher value will allow the decoder to consume more memory.**
+
+> [!NOTE]  
+>**Reduce this if you are having out of memory (RAM) issues as a higher value will allow the decoder to consume more memory.**
+
+------------
 
 `--checksum`  
 Enable SHA256 checksumming on the output streams. (default: no)  
