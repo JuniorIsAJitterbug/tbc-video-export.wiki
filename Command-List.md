@@ -90,7 +90,10 @@ Reverse the field order to second/first.
 `--output-padding int`  
 Pad the output frame to a multiple of this many pixels.
   
-  
+`--vbi`  
+Show the VBI segment in the output video.  
+This uses full-vertical and applies a crop filter.  
+
 `--full-vertical`  
 Adjust FFLL/LFLL/FFRL/LFRL for full vertical export.
 
@@ -125,8 +128,6 @@ Ranges:
 - 1-525 for NTSC (default: 525)
 - 1-620 for PAL  (default: 620)
 
-
-## Chroma Decoder
 
 `--chroma-decoder decoder`  
 Chroma decoder to use.  
@@ -174,7 +175,7 @@ Disabled by default on Composite (LD).
 Overlay the adaptive filter map (only used for testing).
 
 
-## Chroma Decoder (PAL):
+### Chroma Decoder (PAL):
 
 `--simple-pal`  
 Transform: Use 1D UV filter.
@@ -187,6 +188,7 @@ Disable dropout correction. (default: no)
 This will run ld-chroma-decoder without dropout correction.
 
 
+## Pre-procs
 ### Process VBI:
 
 `--process-vbi`  
@@ -197,7 +199,8 @@ Run ld-process-vbi before export. (default: no)
 Keep going on error. (default: no)
 
 
-### Process EFM (EXPERIMENTAL):
+### Process EFM
+**This is experimental and requires manual addition of the created audio track.**
 
 `--process-efm`  
 Run ld-process-efm before export. (default: no)
@@ -219,7 +222,7 @@ Run ld-export-metadata before export. (default: no)
 Keep going on error. (default: no)
 
 
-### Luma:
+## Luma:
 
 `--luma-only`  
 Only output a luma video. (default: no)
