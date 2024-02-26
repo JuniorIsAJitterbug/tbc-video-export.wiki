@@ -186,7 +186,7 @@ Disabled by default on Composite (LD).
 Overlay the adaptive filter map (only used for testing).
 
 
-### Chroma Decoder (PAL):
+### Chroma Decoder (PAL)
 
 `--simple-pal`  
 Transform: Use 1D UV filter.
@@ -202,7 +202,7 @@ This will run ld-chroma-decoder without dropout correction.
 
 ## Pre-procs
 
-### Process VBI:
+### Process VBI
 
 
 `--process-vbi`  
@@ -227,7 +227,7 @@ Keep going on error. (default: no)
 Audio is DTS rather than PCM. (default: no)
 
 
-### Export Metadata:
+### Export Metadata
 
 
 `--export-metadata`  
@@ -238,7 +238,7 @@ Run ld-export-metadata before export. (default: no)
 Keep going on error. (default: no)
 
 
-## Luma:
+## Luma
 
 
 `--luma-only`  
@@ -250,7 +250,7 @@ For S-Video separated TBC this is direct.
 For Composite combined TBC filtering is applied to strip the colour carrier signal out.  
 
 
-## FFmpeg:
+## FFmpeg
 
 
 `--list-profiles`  
