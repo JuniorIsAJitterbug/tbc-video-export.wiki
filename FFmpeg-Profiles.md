@@ -222,3 +222,164 @@ resize_ntsc_d10
   Description: Resize and pad to D10 (Sony IMX/XDCAM) resoluton (720x512)
   Filter: scale=720x512:flags=lanczos
 ```
+
+## Custom Profiles
+To create a custom profile, use `--dump-default-config` to generate `tbc-video-export.json`, this will be used instead of the default config if found in the current directory.
+
+### Layout
+Fields with _null_ as an option do not need to be defined.  
+#### Profiles
+- name  
+  Name of the profile
+
+- type  
+Determines where the profile is usable.  
+  - default
+  - luma
+  - _null_
+
+- default  
+Determines if the profile is used when no profile is specified.
+  - true
+  - false
+  - _null_
+
+- include_vbi  
+If the exported video should contain the VBI segment.  
+This uses `--full-vertical` and adds a scale filter.
+  - true
+  - false
+  - _null_
+
+- video_profile  
+Name of the video profile.
+
+- audio_profile  
+Name of the audio profile
+  - name
+  - _null_
+
+- filter_profiles  
+List of filter profiles
+  - list
+  - _null_
+
+#### Video Profiles
+- name  
+Name of the video profile.
+
+- description  
+Human readable description.
+
+- codec  
+Video codec.
+
+- container  
+File container to use.
+
+- output_format  
+Used when the container needs a specific FFmpeg output format.
+  - output_format
+  - _null_
+
+- opts  
+List of options for the video codec.
+  - opts
+  - _null_
+
+#### Audio Profiles
+- name  
+Name of the audio profile.
+
+- description  
+Human readable description.
+
+- codec  
+Audio codec.
+
+- opts  
+List of options for the audio codec.
+  - opts
+  - _null_
+
+#### Filter Profiles
+- name  
+Name of the filter profile.
+
+- description  
+Human readable description.
+
+- video_filter  
+Filter to add to the video segment of the complex filter.
+  - filter
+  - _null_
+
+- other_filter  
+Filter to add after the video segment of the complex filter.
+  - filter
+  - _null_
+
+#### Example
+```
+{
+    "profiles": [
+        {
+            "name": "x264_web",
+            "video_profile": "x264_web",
+            "video_format": "yuv420p",
+            "audio_profile": "aac_320",
+            "filter_profiles": [
+                "bwdif",
+                "colorlevels32"
+            ]
+        },
+    ],
+    "video_profiles": [
+        {
+            "name": "x264_web",
+            "description": "x264 (Web)",
+            "codec": "libx264",
+            "container": "mov",
+            "opts": [
+                "-crf",
+                18,
+                "-preset",
+                "slow",
+                "-maxrate",
+                "8M",
+                "-bufsize",
+                "16M",
+                "-movflags",
+                "+faststart",
+                "-x264opts",
+                "interlaced=0"
+            ]
+        },
+    ],
+    "audio_profiles": [
+        {
+            "name": "aac_320",
+            "description": "AAC",
+            "codec": "aac",
+            "opts": [
+                "-ar",
+                48000,
+                "-b:a",
+                "320K"
+            ]
+        }
+    ],
+    "filter_profiles": [
+        {
+            "name": "bwdif",
+            "description": "BWDIF",
+            "video_filter": "bwdif",
+        },
+        {
+            "name": "colorlevels32",
+            "description": "Colorlevels (32)",
+            "video_filter": "colorlevels=rimin=32/255:gimin=32/255:bimin=32/255",
+        },
+    ]
+}
+```
