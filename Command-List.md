@@ -22,9 +22,13 @@ Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-v
 
 
 ## General Use 
+
 #### Input File
 `input_file`  
 Path to the TBC file.
+
+>[!NOTE]
+>If no argument is provided the output file will be the same name as input file.
 
 <br />
 
