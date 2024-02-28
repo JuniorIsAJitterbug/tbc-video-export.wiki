@@ -4,6 +4,15 @@
 `-h`, `--help`  
 Show help message and exit
 
+> [!TIP]
+> To read the help paginated:
+> - Linux/macOS: `tbc-video-export --help | less`
+> - Windows (PowerShell): `tbc-video-export --help | Out-Host -Paging`
+> - Windows (cmd): `tbc-video-export --help | more`
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
 `--list-profiles`  
 Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-video-export/wiki/FFmpeg-Profiles).
 
@@ -38,8 +47,9 @@ Run the ld tools suite from an AppImage file.
 `--two-step`  
 Enables two-step mode. (default: no)  
 Enabling this will export luma to a file before merging with chroma.  
-If you have issues using named pipes this may be useful as a fallback.  
-**This is generally not required, will take longer and require more disk space.**  
+If you have issues using named pipes this may be useful as a fallback.
+> [!NOTE]
+> This is generally not required, will take longer and require more disk space.  
 Only used with export modes that merge luma and chroma.  
 
 `--video-system format`  
