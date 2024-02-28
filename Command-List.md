@@ -27,9 +27,6 @@ Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-v
 `input_file`  
 Path to the TBC file.
 
->[!NOTE]
->If no argument is provided the output file will be the same name as input file.
-
 <br />
 
 #### Output File
@@ -37,7 +34,9 @@ Path to the TBC file.
 Path to export to. (default: input_file.X)  
 
 >[!NOTE]
->If no argument is provided the output file will be placed in the same directory as the `input_file`.  
+>If no argument is provided:
+> - The output file will be placed in the same directory as the `input_file`.
+> - The output file will use the same file name as `input_file`.
 
 > [!IMPORTANT]  
 >You do not need to specify a file extension. This is set by the profile and will be ignored.  
