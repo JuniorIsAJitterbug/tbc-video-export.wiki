@@ -284,12 +284,6 @@ Transform: File containing per-bin similarity thresholds in 'threshold' mode.
 
 <br />
 
-#### Show FFTs
-`--show-ffts`  
-Transform: Overlay the input and output Fast Fourier Transform's (Only Works for LD-Analyse Ignore this option)
-
-<br />
-
 
 
 
