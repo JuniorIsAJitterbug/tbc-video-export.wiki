@@ -239,6 +239,23 @@ Ranges:
 
 <br />
 
+#### Luma Decoder
+`--chroma-decoder-luma decoder`  
+Chroma decoder to use for the luma instance.  
+You likely do not need to touch this.  
+
+Available decoders:
+- `MONO` (default for LUMA) 
+- `PAL2D`
+- `TRANSFORM2D`
+- `TRANSFORM3D`
+- `NTSC1D`
+- `NTSC2D`
+- `NTSC3D`
+- `NTSC3DNOADAPT`
+
+<br />
+
 #### Chroma Decoder
 `--chroma-decoder decoder`  
 Chroma decoder to use.  
@@ -272,6 +289,11 @@ Phase rotation applied to chroma components (degrees).
 Luma noise reduction level in dB.  
 >[!IMPORTANT]
 >You likely do not need to use this and should instead apply any noise reduction in post.  
+
+>[!IMPORTANT]
+>For Y/C separated TBCs:
+>- This will only apply to the luma decoder instance.
+>- Requires the luma decoder to be set to something other than mono via `--chroma-decoder-luma`.
 
 <br />
 
@@ -321,7 +343,8 @@ Overlay the adaptive filter map (only used for testing).
 ### Chroma Decoder (PAL)
 #### Simple PAL
 `--simple-pal`  
-Transform: Use 1D UV filter.
+Transform: Use 1D UV filter.  
+Only available with Transform decoders.
 
 <br />
 
