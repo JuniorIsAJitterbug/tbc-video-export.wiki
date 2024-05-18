@@ -17,13 +17,13 @@
 
 **Q:** Is this production ready/extensively tested?  
 
-**A:** Not really. This script works for me and my use case and I can not guarantee it works well for you. I only use this script on Linux to export PAL VHS - Jitterbug
+**A:** Not really. This script works for me and my use case and I can not guarantee it works well for you. I only use this script on Linux to export PAL VHS.
 
 ----------
 
 **Q:** What's wrong with gen_chroma_vid.sh or just using the tools directly?  
 
-**A:** Nothing is "wrong" with them (aside from incorrect field store flagging) and you should continue using them if they work well for you. This was built as a cross platform enhanced replacement with native windows builds.
+**A:** Nothing is "wrong" with them and you should continue using them if they work well for you.
 
 ----------
 
@@ -42,9 +42,3 @@
 **Q:** Why did you write this in Python if you don't know Python?  
 
 **A:** To learn and because the vhs-decode project is currently written in Python.
-
-----------
-
-**Q:** Are all users considered beta testers?
-
-**A:** Yes, welcome to open-source world.
