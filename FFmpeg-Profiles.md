@@ -5,381 +5,341 @@ These are also viewable with `--list-profiles`.
 ## Profiles
 
 ```
-ffv1_10bit (default)
-  Container:    mkv
-  Video Codec:  ffv1 (yuv422p10le)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+Profiles
+
+--ffv1 (default)
+
+    Description FFV1 [ffv1]
+    Video Codec ffv1
+    Video Opts  -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+    Format      yuv422p10le
+    Container   mkv
+
   Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: ffv1, flac
+  Audio Opts    -compression_level 12
 
-ffv1_10bit_pcm
-  Container:    mkv
-  Video Codec:  ffv1 (yuv422p10le)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+--prores_hq 
+
+    Description ProRes 422 HQ [prores_422_hq]
+    Video Codec prores
+    Video Opts  -profile:v hq -vendor apl0
+    Format      yuv422p10le
+    Container   mov
+
+  --videotoolbox 
+    Description ProRes 422 HQ - Apple Video Toolbox [prores_422_hq_videotoolbox]
+    Video Codec prores_videotoolbox
+    Video Opts  -profile:v hq
+    Format      uyvy422
+    Container   mov
+
   Audio Codec:  pcm_s24le
-  Sub Profiles: ffv1, pcm_24
 
-ffv1_8bit
-  Container:    mkv
-  Video Codec:  ffv1 (yuv422p)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: ffv1, flac
+--prores_4444xq 
 
-ffv1_8bit_pcm
-  Container:    mkv
-  Video Codec:  ffv1 (yuv422p)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+    Description ProRes 4444 XQ [prores_4444_xq]
+    Video Codec prores
+    Video Opts  -profile:v xq -vendor apl0
+    Format      yuv444p10le
+    Container   mov
+
+  --videotoolbox 
+    Description ProRes 4444 XQ - Apple Video Toolbox [prores_4444_xq_videotoolbox]
+    Video Codec prores_videotoolbox
+    Video Opts  -profile:v xq
+    Format      p416le
+    Container   mov
+
   Audio Codec:  pcm_s24le
-  Sub Profiles: ffv1, pcm_24
 
-ffv1_444
-  Container:    mkv
-  Video Codec:  ffv1 (yuv444p)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: ffv1, flac
+--v210 
 
-ffv1_444_pcm
-  Container:    mkv
-  Video Codec:  ffv1 (yuv444p)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+    Description V210 [v210]
+    Video Codec v210
+    Format      yuv422p10le
+    Container   mov
+
   Audio Codec:  pcm_s24le
-  Sub Profiles: ffv1, pcm_24
 
-ffv1_luma (default)
-  Profile Type: LUMA
-  Container:    mkv
-  Video Codec:  ffv1 (y8)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: ffv1, flac
+--v410 
 
-ffv1_luma_pcm
-  Profile Type: LUMA
-  Container:    mkv
-  Video Codec:  ffv1 (y8)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+    Description V410 [v410]
+    Video Codec v410
+    Format      yuv422p10le
+    Container   mov
+
   Audio Codec:  pcm_s24le
-  Sub Profiles: ffv1, pcm_24
 
-ffv1_luma_no_audio
-  Profile Type: LUMA
-  Container:    mkv
-  Video Codec:  ffv1 (y8)
-  Video Opts:   -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
-  Sub Profiles: ffv1
+--d10 
 
-prores_hq
-  Container:    mov
-  Video Codec:  prores (yuv422p10le)
-  Video Opts:   -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8
+    Description D10 (Sony IMX/XDCAM) [d10_mpeg2_pal]
+    Video Codec mpeg2video
+    Video Opts  -minrate 50000000 -maxrate 50000000 -b:v 50000000 -g 1 -flags ildct+ilme+low_delay -intra_vlc 1 -non_linear_quant 1 -dc 10 -ps 1 -qmin 1 -qmax 3 -bufsize 2000000 -rc_init_occupancy 2000000
+    Format      yuv422p
+    Container   mxf (mxf_d10)
+    Filters     resize_pal_d10
+    System      pal
+
+
+    Description D10 (Sony IMX/XDCAM) *BROKEN* [d10_mpeg2_ntsc]
+    Video Codec mpeg2video
+    Video Opts  -minrate 49999840 -maxrate 49999840 -b:v 49999840 -g 1 -flags ildct+ilme+low_delay -intra_vlc 1 -non_linear_quant 1 -dc 10 -ps 1 -qmin 1 -qmax 3 -bufsize 1668328 -rc_init_occupancy 1668328
+    Format      yuv422p
+    Container   mxf (mxf_d10)
+    Filters     resize_ntsc_d10
+    System      ntsc
+
   Audio Codec:  pcm_s24le
-  Sub Profiles: prores_422_hq, pcm_24
+  Include VBI   True
 
-prores_4444xq
-  Container:    mov
-  Video Codec:  prores (yuv444p10le)
-  Video Opts:   -profile:v 5 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8
-  Audio Codec:  pcm_s24le
-  Sub Profiles: prores_4444_xq, pcm_24
+--x264 
 
-v210
-  Container:    mov
-  Video Codec:  v210 (yuv422p10le)
-  Audio Codec:  pcm_s24le
-  Sub Profiles: v210, pcm_24
+    Description H.264 AVC [x264]
+    Video Codec libx264
+    Video Opts  -crf 18 -preset slow -x264opts interlaced=1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-v410
-  Container:    mov
-  Video Codec:  v410 (yuv422p10le)
-  Audio Codec:  pcm_s24le
-  Sub Profiles: v410, pcm_24
+  --vaapi 
+    Description H.264 AVC - VA-API [x264_vaapi]
+    Video Codec h264_vaapi
+    Video Opts  -rc_mode CQP -global_quality 24 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-d10_pal
-  Container:    mxf (mxf_d10)
-  Video Codec:  mpeg2video (yuv422p)
-  Video Opts:   -minrate 50000000 -maxrate 50000000 -b:v 50000000 -g 1 -flags ildct+ilme+low_delay -intra_vlc 1 -non_linear_quant 1 -dc 10 -ps 1 -qmin 1 -qmax 3 -bufsize 2000000 -rc_init_occupancy 2000000
-  Audio Codec:  pcm_s24le
-  Include VBI:  True
-  Filter:       scale=720x608:flags=lanczos
-  Sub Profiles: d10_mpeg2_pal, pcm_24, resize_pal_d10
+  --nvenc 
+    Description H.264 AVC - Nvidia NVENC - Web [x264_nvenc]
+    Video Codec h264_nvenc
+    Video Opts  -rc constqp -qp 22 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-x264_web
-  Container:    mov
-  Video Codec:  libx264 (yuv420p)
-  Video Opts:   -crf 18 -preset slow -maxrate 8M -bufsize 16M -movflags +faststart -x264opts interlaced=0
+  --quicksync 
+    Description H.264 AVC - Intel QuickSync - Web [x264_quicksync]
+    Video Codec h264_qsv
+    Video Opts  -global_quality 19 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+
+  --amf 
+    Description H.264 AVC - AMD AMF - Web [x264_amf]
+    Video Codec h264_amf
+    Video Opts  -quality 2 -rc cqp -qp_i 28 -qp_p 28 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+
+  --videotoolbox 
+    Description H.264 AVC - Apple Video Toolbox - Web [x264_videotoolbox]
+    Video Codec h264_videotoolbox
+    Video Opts  -profile:v main -q:v 60 -tag:v hvc1
+    Format      yuv420p
+    Container   mov
+
   Audio Codec:  aac
-  Audio Opts:   -ar 48000 -b:a 320K
-  Filter:       bwdif
-  Filter:       colorlevels=rimin=32/255:gimin=32/255:bimin=32/255
-  Sub Profiles: x264_web, aac_320, bwdif, colorlevels32
+  Audio Opts    -ar 48000 -b:a 320K
 
-x264_lossless
-  Container:    mov
-  Video Codec:  libx264 (yuv422p10le)
-  Video Opts:   -qp 0 -preset veryslow
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: x264_lossless, flac
+--x264_lossless 
 
-x264_lossless_8bit
-  Container:    mov
-  Video Codec:  libx264 (yuv422p)
-  Video Opts:   -qp 0 -preset veryslow
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: x264_lossless, flac
+    Description H.264 AVC - Lossless [x264_lossless]
+    Video Codec libx264
+    Video Opts  -qp 0 -preset veryslow
+    Format      yuv420p
+    Container   mov
 
-x265_web
-  Container:    mov
-  Video Codec:  libx265 (yuv420p)
-  Video Opts:   -crf 20 -preset slow -maxrate 8M -bufsize 16M -movflags +faststart -x265-params interlace=false
   Audio Codec:  aac
-  Audio Opts:   -ar 48000 -b:a 320K
-  Filter:       bwdif
-  Filter:       colorlevels=rimin=32/255:gimin=32/255:bimin=32/255
-  Sub Profiles: x265_web, aac_320, bwdif, colorlevels32
+  Audio Opts    -ar 48000 -b:a 320K
 
-x265_lossless
-  Container:    mov
-  Video Codec:  libx265 (yuv422p10le)
-  Video Opts:   -preset veryslow -movflags +faststart -x265-params lossless=1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: x265_lossless, flac
+--x264_web 
 
-x265_lossless_8bit
-  Container:    mov
-  Video Codec:  libx265 (yuv422p)
-  Video Opts:   -preset veryslow -movflags +faststart -x265-params lossless=1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: x265_lossless, flac
+    Description H.264 AVC [x264]
+    Video Codec libx264
+    Video Opts  -crf 18 -preset slow -x264opts interlaced=1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-av1_web
-  Container:    mp4
-  Video Codec:  libaom-av1 (yuv420p)
-  Video Opts:   -crf 30 -cpu-used 6 -row-mt 1 -lag-in-frames 48 -b:v 0 -movflags +faststart
+  --vaapi 
+    Description H.264 AVC - VA-API [x264_vaapi]
+    Video Codec h264_vaapi
+    Video Opts  -rc_mode CQP -global_quality 24 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
+
+  --nvenc 
+    Description H.264 AVC - Nvidia NVENC - Web [x264_nvenc]
+    Video Codec h264_nvenc
+    Video Opts  -rc constqp -qp 22 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
+
+  --quicksync 
+    Description H.264 AVC - Intel QuickSync - Web [x264_quicksync]
+    Video Codec h264_qsv
+    Video Opts  -global_quality 19 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
+
+  --amf 
+    Description H.264 AVC - AMD AMF - Web [x264_amf]
+    Video Codec h264_amf
+    Video Opts  -quality 2 -rc cqp -qp_i 28 -qp_p 28 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
+
+  --videotoolbox 
+    Description H.264 AVC - Apple Video Toolbox - Web [x264_videotoolbox]
+    Video Codec h264_videotoolbox
+    Video Opts  -profile:v main -q:v 60 -tag:v hvc1
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
+
   Audio Codec:  aac
-  Audio Opts:   -ar 48000 -b:a 320K
-  Filter:       bwdif
-  Filter:       colorlevels=rimin=32/255:gimin=32/255:bimin=32/255
-  Sub Profiles: av1_web, aac_320, bwdif, colorlevels32
+  Audio Opts    -ar 48000 -b:a 320K
 
-av1_lossless
-  Container:    mkv
-  Video Codec:  libaom-av1 (yuv422p10le)
-  Video Opts:   -crf 0 -cpu-used 6 -row-mt 1 -lag-in-frames 48 -b:v 0 -error-resilience 1 -aom-params lossless=1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: av1_lossless, flac
+--x265 
 
-av1_lossless_8bit
-  Container:    mkv
-  Video Codec:  libaom-av1 (yuv422p)
-  Video Opts:   -crf 0 -cpu-used 6 -row-mt 1 -lag-in-frames 48 -b:v 0 -error-resilience 1 -aom-params lossless=1
-  Audio Codec:  flac
-  Audio Opts:   -compression_level 12
-  Sub Profiles: av1_lossless, flac
-```
+    Description H.265 HEVC [x265]
+    Video Codec libx265
+    Video Opts  -crf 23 -preset slow -movflags +faststart -x265-params interlace=true
+    Format      yuv420p
+    Container   mov
 
-## Filters
-```
-bwdif
-  Description: BWDIF
-  Filter: bwdif
+  --vaapi 
+    Description H.265 HEVC - VA-API - Web [x265_vaapi]
+    Video Codec hevc_vaapi
+    Video Opts  -rc_mode CQP -global_quality 24 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-colorlevels32
-  Description: Colorlevels (32)
-  Filter: colorlevels=rimin=32/255:gimin=32/255:bimin=32/255
+  --nvenc 
+    Description H.265 HEVC - Nvidia NVENC - Web [x265_nvenc]
+    Video Codec hevc_nvenc
+    Video Opts  -rc constqp -qp 24 -b_ref_mode 0 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-map_l_to_lr
-  Description: Map L to L+R
-  Filter: [2:a]pan=stereo|FL=FL|FR=FL
+  --quicksync 
+    Description H.265 HEVC - Intel QuickSync - Web [x265_quicksync]
+    Video Codec hevc_qsv
+    Video Opts  -global_quality 19 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-map_r_to_lr
-  Description: Map R to L+R
-  Filter: [2:a]pan=stereo|FR=FR|FL=FR
+  --amf 
+    Description H.265 HEVC - AMD AMF - Web [x265_amf]
+    Video Codec hevc_amf
+    Video Opts  -quality 2 -rc cqp -qp_i 28 -qp_p 28 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-resize_pal_standard
-  Description: Resize to PAL standard SD resoluton (720x576)
-  Filter: scale=720x576:flags=lanczos,setdar=4/3
+  --videotoolbox 
+    Description H.265 HEVC - Apple Video Toolbox - Web [x265_videotoolbox]
+    Video Codec hevc_videotoolbox
+    Video Opts  -profile:v main -q:v 60 -tag:v hvc1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-resize_ntsc_standard
-  Description: Resize to NTSC standard SD resoluton (720x480)
-  Filter: scale=720x480:flags=lanczos,setdar=4/3
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320K
 
-resize_pal_d10
-  Description: Resize and pad to D10 (Sony IMX/XDCAM) resoluton (720x608)
-  Filter: scale=720x608:flags=lanczos
+--x265_lossless 
 
-resize_ntsc_d10
-  Description: Resize and pad to D10 (Sony IMX/XDCAM) resoluton (720x512)
-  Filter: scale=720x512:flags=lanczos
-```
+    Description H.265 HEVC - Lossless [x265_lossless]
+    Video Codec libx265
+    Video Opts  -crf 20 -preset slow -movflags +faststart -x265-params lossless=1
+    Format      yuv420p
+    Container   mov
 
-## Custom Profiles
-To create a custom profile, use `--dump-default-config` to generate `tbc-video-export.json`, this will be used instead of the default config if found in the current directory.
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320K
 
-### Layout
-Fields with _null_ as an option do not need to be defined.  
-#### Profiles
-- name  
-  Name of the profile
+--x265_web 
 
-- type  
-Determines where the profile is usable.  
-  - default
-  - luma
-  - _null_
+    Description H.265 HEVC [x265]
+    Video Codec libx265
+    Video Opts  -crf 23 -preset slow -movflags +faststart -x265-params interlace=true
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- default  
-Determines if the profile is used when no profile is specified.
-  - true
-  - false
-  - _null_
+  --vaapi 
+    Description H.265 HEVC - VA-API - Web [x265_vaapi]
+    Video Codec hevc_vaapi
+    Video Opts  -rc_mode CQP -global_quality 24 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- include_vbi  
-If the exported video should contain the VBI segment.  
-This uses `--full-vertical` and adds a scale filter.
-  - true
-  - false
-  - _null_
+  --nvenc 
+    Description H.265 HEVC - Nvidia NVENC - Web [x265_nvenc]
+    Video Codec hevc_nvenc
+    Video Opts  -rc constqp -qp 24 -b_ref_mode 0 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- video_profile  
-Name of the video profile.
+  --quicksync 
+    Description H.265 HEVC - Intel QuickSync - Web [x265_quicksync]
+    Video Codec hevc_qsv
+    Video Opts  -global_quality 19 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- audio_profile  
-Name of the audio profile
-  - name
-  - _null_
+  --amf 
+    Description H.265 HEVC - AMD AMF - Web [x265_amf]
+    Video Codec hevc_amf
+    Video Opts  -quality 2 -rc cqp -qp_i 28 -qp_p 28 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- filter_profiles  
-List of filter profiles
-  - list
-  - _null_
+  --videotoolbox 
+    Description H.265 HEVC - Apple Video Toolbox - Web [x265_videotoolbox]
+    Video Codec hevc_videotoolbox
+    Video Opts  -profile:v main -q:v 60 -tag:v hvc1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-#### Video Profiles
-- name  
-Name of the video profile.
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320K
 
-- description  
-Human readable description.
+--av1 
 
-- codec  
-Video codec.
+    Description AV1 [av1]
+    Video Codec libsvtav1
+    Video Opts  -crf 24 -cpu-used 6 -row-mt 1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
 
-- container  
-File container to use.
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320K
 
-- output_format  
-Used when the container needs a specific FFmpeg output format.
-  - output_format
-  - _null_
+--av1_lossless 
 
-- opts  
-List of options for the video codec.
-  - opts
-  - _null_
+    Description AV1 - Lossless [av1_lossless]
+    Video Codec libaom-av1
+    Video Opts  -crf 0 -cpu-used 6 -row-mt 1 -error-resilience 1 -aom-params lossless=1
+    Format      yuv420p
+    Container   mov
 
-#### Audio Profiles
-- name  
-Name of the audio profile.
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320K
 
-- description  
-Human readable description.
+--av1_web 
 
-- codec  
-Audio codec.
+    Description AV1 [av1]
+    Video Codec libsvtav1
+    Video Opts  -crf 24 -cpu-used 6 -row-mt 1 -movflags +faststart
+    Format      yuv420p
+    Container   mov
+    Filters     bwdif
 
-- opts  
-List of options for the audio codec.
-  - opts
-  - _null_
-
-#### Filter Profiles
-- name  
-Name of the filter profile.
-
-- description  
-Human readable description.
-
-- video_filter  
-Filter to add to the video segment of the complex filter.
-  - filter
-  - _null_
-
-- other_filter  
-Filter to add after the video segment of the complex filter.
-  - filter
-  - _null_
-
-#### Example
-```
-{
-    "profiles": [
-        {
-            "name": "x264_web",
-            "video_profile": "x264_web",
-            "video_format": "yuv420p",
-            "audio_profile": "aac_320",
-            "filter_profiles": [
-                "bwdif",
-                "colorlevels32"
-            ]
-        },
-    ],
-    "video_profiles": [
-        {
-            "name": "x264_web",
-            "description": "x264 (Web)",
-            "codec": "libx264",
-            "container": "mov",
-            "opts": [
-                "-crf",
-                18,
-                "-preset",
-                "slow",
-                "-maxrate",
-                "8M",
-                "-bufsize",
-                "16M",
-                "-movflags",
-                "+faststart",
-                "-x264opts",
-                "interlaced=0"
-            ]
-        },
-    ],
-    "audio_profiles": [
-        {
-            "name": "aac_320",
-            "description": "AAC",
-            "codec": "aac",
-            "opts": [
-                "-ar",
-                48000,
-                "-b:a",
-                "320K"
-            ]
-        }
-    ],
-    "filter_profiles": [
-        {
-            "name": "bwdif",
-            "description": "BWDIF",
-            "video_filter": "bwdif",
-        },
-        {
-            "name": "colorlevels32",
-            "description": "Colorlevels (32)",
-            "video_filter": "colorlevels=rimin=32/255:gimin=32/255:bimin=32/255",
-        },
-    ]
-}
+  Audio Codec:  aac
+  Audio Opts    -ar 48000 -b:a 320Kczos
 ```
