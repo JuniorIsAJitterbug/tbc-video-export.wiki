@@ -455,6 +455,10 @@ If a single number is provided it is used for all 3 R/G/B values.
 > `--force-black-level 30`  
 > `--force-black-level 12,14,18`  
 
+### Disable JSON Embedding
+`--no-attach-json`  
+Disable embedding the TBC json in the video file.  
+
 ### Thread Queue Size
 `--thread-queue-size int`  
 Sets the thread queue size for FFmpeg. (default: 1024)  
