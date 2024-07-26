@@ -341,5 +341,5 @@ Profiles
     Filters     bwdif
 
   Audio Codec:  aac
-  Audio Opts    -ar 48000 -b:a 320Kczos
+  Audio Opts    -ar 48000 -b:a 320K
 ```
