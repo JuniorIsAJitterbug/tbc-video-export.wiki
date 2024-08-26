@@ -219,8 +219,8 @@ Available decoders:
 | Format | Decoder         | Default     |
 | ------ | --------------- | ----------- |
 |        | `MONO`          | LUMA        |
-| PAL    | `PAL2D`         |             |
-| PAL    | `TRANSFORM2D`   | PAL/PAL-M   |
+| PAL    | `PAL2D`         | PAL/PAL-M   |
+| PAL    | `TRANSFORM2D`   |             |
 | PAL    | `TRANSFORM3D`   | PAL CVBS/LD |
 | NTSC   | `NTSC1D`        |             |
 | NTSC   | `NTSC2D`        | NTSC        |
