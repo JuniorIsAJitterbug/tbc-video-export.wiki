@@ -43,8 +43,10 @@ Show program's version number and exit
 
 ### Threads
 `-t int`, `--threads int`  
-Specify the number of concurrent threads.  
-The default value is half the CPU cores.
+Specify the number of threads each process can use.
+
+>[!NOTE]
+> Setting this to 0 uses process defaults.
 
 ### AppImage Location
 `--appimage ld-tools.appimage`  
@@ -117,6 +119,14 @@ This will log all tools processing output to separate files.
 
 
 ## Chroma Decoder
+### Decoder Threads
+`--decoder-threads int`
+Specify the number of `ld-chroma-decoder` threads.
+
+>[!NOTE]
+> - This overrides `--threads`.
+> - Setting to 0 uses process defaults.
+
 ### Start Frame
 `-s int`, `--start int`  
 Specify the start frame number.  
@@ -133,10 +143,16 @@ Reverse the field order to second/first.
 `--output-padding int`  
 Pad the output frame to a multiple of this many pixels.
 
+>[!NOTE]
+> Compatibility with all video codecs is not guaranteed.
+
 ### Show VBI
 `--vbi`  
-Show the VBI segment in the output video.  
-This uses full-vertical and applies a crop filter.  
+Show the VBI segment in the output video.
+
+>[!NOTE]
+> - Compatibility with all video codecs is not guaranteed due to padding.
+> - Set `--output-padding` to 8 if export fails.
 
 ### Enable Full Vertical
 `--full-vertical`  
@@ -286,6 +302,13 @@ Transform: Use 1D UV filter.
 Disable dropout correction. (default: no)  
 This will run `ld-chroma-decoder` without dropout correction.
 
+### Dropout Correct Threads
+`--dropout-correct-threads int`
+Specify the number of `ld-dropout-correct` threads.
+
+>[!NOTE]
+> - This overrides `--threads`.
+> - Setting to 0 uses process defaults.
 
 ## Pre-procs
 ### Process VBI
@@ -298,6 +321,13 @@ Run ld-process-vbi before export. (default: no)
 `--process-vbi-keep-going`  
 Keep going on error. (default: no)
 
+### Process VBI Threads
+`--process-vbi-threads int`
+Specify the number of `ld-process-vbi` threads.
+
+>[!NOTE]
+> - This overrides `--threads`.
+> - Setting to 0 uses process defaults.
 
 ### Process EFM
 >[!CAUTION]
@@ -340,6 +370,14 @@ For Composite combined TBC filtering is applied to strip the colour carrier sign
 
 
 ## FFmpeg
+### FFmpeg Threads
+`--ffmpeg-threads int`
+Specify the number of `ffmpeg` threads.
+
+>[!NOTE]
+> - This overrides `--threads`.
+> - Setting to 0 uses process defaults.
+
 ### List Profiles
 `--list-profiles`  
 Show all available [FFmpeg profiles](https://github.com/JuniorIsAJitterbug/tbc-video-export/wiki/FFmpeg-Profiles).
