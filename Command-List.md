@@ -139,6 +139,9 @@ Specify the number of frames to process.
 `--reverse`  
 Reverse the field order to second/first.
 
+>[!NOTE]
+> This requires `--no-dropout-correct` to be set.
+
 ### Output Padding
 `--output-padding int`  
 Pad the output frame to a multiple of this many pixels.
