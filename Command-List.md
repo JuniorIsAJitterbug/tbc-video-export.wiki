@@ -329,23 +329,6 @@ Specify the number of `ld-process-vbi` threads.
 > - This overrides `--threads`.
 > - Setting to 0 uses process defaults.
 
-### Process EFM
->[!CAUTION]
-> Experimental  
-> This requires manual muxing of the created audio track using [advanced mode](#add-audio-track-advanced).  
-
-`--process-efm`  
-Run ld-process-efm before export. (default: no)
-
-### Keep Going (Process EFM)
-`--process-efm-keep-going`  
-Keep going on error. (default: no)
-
-### Enable DTS (Process EFM)
-`--process-efm-dts`  
-Audio is DTS rather than PCM. (default: no)
-
-
 ### Export Metadata
 `--export-metadata`  
 Run ld-export-metadata before export. (default: no)  
@@ -422,27 +405,6 @@ Specify an FFmpeg profile to use for luma. (default: ffv1_luma)
 `--audio-track file_name`  
 Audio track to mux.  
 You can use this option multiple times.
-
-### Add Audio Track (Advanced)
-`--audio-track-advanced`  
-Audio track to mux (advanced).  
-You can use this option multiple times.  
-
-Format:  
-`[file_name, title, language, rate, sample_format, channels, channel_layout, offset]`  
-Only file_name is required.  
-
->[!TIP]
-> Examples  
-> - `'["/path/to/file.flac", "HiFi", "eng", 192000]'`  
-> - `'["/path/to/file.flac", "Linear", "eng", None, None, None, None, 0.15]'`  
-> - `'["/path/to/file.pcm", "Analog Audio", None, 44100, "s16le", 2]'`  
-> - `'["/path/to/file.dts", "PCM Surround", "eng", 44100, "s16le", 6, "5.1"]'`  
-
-
->[!IMPORTANT]
-> `None` must be used when skipping an argument.
-
 
 ## Metadata
 ### Set Metadata
