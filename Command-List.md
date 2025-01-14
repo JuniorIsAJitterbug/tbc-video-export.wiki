@@ -60,6 +60,10 @@ Set to overwrite existing video files. (default: no)
 `--dry-run`  
 Show what commands would be run without running them. (default: no)
 
+### Config File
+`--config-file`
+Load configuration from specific file.
+
 ### Dump Default Config
 `--dump-default-config`  
 Dump the default configuration json to `tbc-video-export.json`.
