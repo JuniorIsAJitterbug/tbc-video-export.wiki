@@ -49,8 +49,8 @@ Specify the number of threads each process can use.
 > Setting this to 0 uses process defaults.
 
 ### AppImage Location
-`--appimage ld-tools.appimage`  
-Run the ld tools suite from an AppImage file.
+`--tbc-tools-appimage ld-tools.appimage`  
+Run the tbc-tools from an AppImage file.
 
 ### Overwrite
 `--overwrite`  
