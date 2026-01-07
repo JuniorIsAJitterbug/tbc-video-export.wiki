@@ -11,7 +11,7 @@ Profiles
 
     Description FFV1 [ffv1]
     Video Codec ffv1
-    Video Opts  -coder 1 -level 3 -context 1 -slices 24 -slicecrc 1 -g 1
+    Video Opts  -coder 1 -level 3 -context 1 -slices 4 -slicecrc 1 -g 1
     Format      yuv422p10le
     Container   mkv
 
